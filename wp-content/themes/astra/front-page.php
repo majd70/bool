@@ -745,12 +745,340 @@ get_header(); ?>
 	}
 }
 
-/* Hide default Astra navigation for this page */
+/* Hide WordPress admin bar and default Astra navigation */
+#wpadminbar {
+	display: none !important;
+}
+
+html {
+	margin-top: 0 !important;
+}
+
 .home .main-header-bar-navigation,
 .home .main-header-bar,
 .home .main-header-bar-wrap,
 .home #masthead {
 	display: none !important;
+}
+
+/* Custom Top Bar */
+.custom-top-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 60px;
+	background: linear-gradient(135deg,
+		rgba(30, 58, 138, 0.95) 0%,
+		rgba(79, 70, 229, 0.95) 50%,
+		rgba(236, 72, 153, 0.95) 100%);
+	backdrop-filter: blur(20px);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 30px;
+	box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+	animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+	from { transform: translateY(-100%); opacity: 0; }
+	to { transform: translateY(0); opacity: 1; }
+}
+
+.top-bar-logo {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	color: white;
+	text-decoration: none;
+	font-family: 'Poppins', sans-serif;
+	font-weight: 600;
+	font-size: 1.2rem;
+	transition: all 0.3s ease;
+}
+
+.top-bar-logo:hover {
+	transform: scale(1.05);
+	color: #fbbf24;
+}
+
+.top-bar-logo img {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.top-bar-nav {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+}
+
+.top-bar-nav a {
+	color: white;
+	text-decoration: none;
+	font-family: 'Inter', sans-serif;
+	font-weight: 500;
+	font-size: 0.95rem;
+	padding: 8px 16px;
+	border-radius: 20px;
+	transition: all 0.3s ease;
+	position: relative;
+	overflow: hidden;
+}
+
+.top-bar-nav a::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	border-radius: 20px;
+}
+
+.top-bar-nav a:hover::before {
+	opacity: 1;
+}
+
+.top-bar-nav a:hover {
+	transform: translateY(-2px);
+	color: #fbbf24;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.top-bar-contact {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.top-bar-phone {
+	color: #fbbf24;
+	text-decoration: none;
+	font-family: 'Poppins', sans-serif;
+	font-weight: 600;
+	font-size: 1.1rem;
+	padding: 10px 20px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 25px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	transition: all 0.3s ease;
+	backdrop-filter: blur(10px);
+}
+
+.top-bar-phone:hover {
+	background: rgba(255, 255, 255, 0.2);
+	transform: scale(1.05);
+	box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3);
+}
+
+/* User Info Section with Dropdown */
+.top-bar-user {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-left: 20px;
+	position: relative;
+}
+
+.user-dropdown {
+	position: relative;
+	display: inline-block;
+}
+
+.user-toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: white;
+	font-family: 'Inter', sans-serif;
+	font-weight: 500;
+	font-size: 0.95rem;
+	padding: 8px 15px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 20px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(10px);
+	cursor: pointer;
+	transition: all 0.3s ease;
+	text-decoration: none;
+}
+
+.user-toggle:hover {
+	background: rgba(255, 255, 255, 0.15);
+	transform: translateY(-1px);
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.user-name {
+	color: #fbbf24;
+	font-weight: 600;
+}
+
+.dropdown-arrow {
+	font-size: 0.8rem;
+	transition: transform 0.3s ease;
+	color: #fbbf24;
+}
+
+.user-dropdown.active .dropdown-arrow {
+	transform: rotate(180deg);
+}
+
+.dropdown-menu {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 8px;
+	background: linear-gradient(135deg,
+		rgba(255, 255, 255, 0.95) 0%,
+		rgba(248, 250, 252, 0.95) 100%);
+	backdrop-filter: blur(20px);
+	border-radius: 15px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	min-width: 120px;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-10px) scale(0.95);
+	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	z-index: 1001;
+}
+
+.user-dropdown.active .dropdown-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0) scale(1);
+}
+
+.dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	color: #374151;
+	text-decoration: none;
+	font-family: 'Inter', sans-serif;
+	font-weight: 500;
+	font-size: 0.9rem;
+	transition: all 0.3s ease;
+	border-radius: 10px;
+	margin: 5px;
+}
+
+.dropdown-item:hover {
+	background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(236, 72, 153, 0.1));
+	color: #4f46e5;
+	transform: translateX(5px);
+}
+
+.dropdown-item.logout {
+	color: #dc2626;
+}
+
+.dropdown-item.logout:hover {
+	background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(239, 68, 68, 0.1));
+	color: #dc2626;
+}
+
+.login-btn {
+	color: #22c55e;
+	text-decoration: none;
+	font-family: 'Inter', sans-serif;
+	font-weight: 500;
+	font-size: 0.9rem;
+	padding: 8px 16px;
+	background: rgba(34, 197, 94, 0.1);
+	border-radius: 20px;
+	border: 1px solid rgba(34, 197, 94, 0.3);
+	transition: all 0.3s ease;
+	backdrop-filter: blur(10px);
+}
+
+.login-btn:hover {
+	background: rgba(34, 197, 94, 0.2);
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+	color: #16a34a;
+}
+
+/* Mobile responsive top bar */
+@media (max-width: 768px) {
+	.custom-top-bar {
+		padding: 0 15px;
+		height: 50px;
+		flex-wrap: wrap;
+	}
+
+	.top-bar-nav {
+		display: none;
+	}
+
+	.top-bar-logo {
+		font-size: 1rem;
+	}
+
+	.top-bar-phone {
+		font-size: 0.9rem;
+		padding: 8px 15px;
+	}
+
+	.top-bar-user {
+		margin-left: 10px;
+		gap: 10px;
+	}
+
+	.user-toggle {
+		font-size: 0.85rem;
+		padding: 6px 12px;
+	}
+
+	.login-btn {
+		font-size: 0.8rem;
+		padding: 6px 12px;
+	}
+
+	.dropdown-menu {
+		min-width: 160px;
+		right: -10px;
+	}
+}
+
+@media (max-width: 480px) {
+	.custom-top-bar {
+		height: auto;
+		min-height: 50px;
+		padding: 10px 15px;
+	}
+
+	.top-bar-contact {
+		flex-direction: column;
+		gap: 10px;
+		align-items: flex-end;
+	}
+
+	.top-bar-user {
+		margin-left: 0;
+	}
+
+	.dropdown-menu {
+		right: 0;
+		left: auto;
+		min-width: 150px;
+	}
+}
+
+/* Adjust hero section for top bar */
+.hero-section {
+	margin-top: 60px;
 }
 
 /* Hide the default site content wrapper padding */
@@ -1074,8 +1402,66 @@ document.addEventListener('DOMContentLoaded', function() {
 			card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
 		});
 	});
+
+	// Close dropdown when clicking outside
+	document.addEventListener('click', function(event) {
+		const dropdown = document.querySelector('.user-dropdown');
+		if (dropdown && !dropdown.contains(event.target)) {
+			dropdown.classList.remove('active');
+		}
+	});
 });
+
+// Toggle user dropdown function
+function toggleUserDropdown() {
+	const dropdown = document.querySelector('.user-dropdown');
+	if (dropdown) {
+		dropdown.classList.toggle('active');
+	}
+}
 </script>
+
+<!-- Custom Top Bar -->
+<div class="custom-top-bar">
+	<a href="<?php echo home_url(); ?>" class="top-bar-logo">
+		<img src="<?php echo home_url(); ?>/pool_logo.png" alt="Day's Aluminum Products">
+		<span>Day's Aluminum Products</span>
+	</a>
+
+	<nav class="top-bar-nav">
+		<a href="#services">Services</a>
+		<a href="#why-choose">Why Choose Us</a>
+		<a href="#contact">Contact</a>
+		<a href="http://www.daysaluminumproducts.com" target="_blank">Website</a>
+	</nav>
+
+	<div class="top-bar-contact">
+		<a href="tel:321-821-8685" class="top-bar-phone">📞 321-821-8685</a>
+
+		<?php if (is_user_logged_in()) : ?>
+			<div class="top-bar-user">
+				<div class="user-dropdown">
+					<div class="user-toggle" onclick="toggleUserDropdown()">
+						<span>👋 <span class="user-name"><?php echo wp_get_current_user()->display_name; ?></span></span>
+						<span class="dropdown-arrow">▼</span>
+					</div>
+					<div class="dropdown-menu">
+						<a href="<?php echo wp_logout_url(home_url()); ?>" class="dropdown-item logout">
+							<span>🚪</span>
+							<span>Logout</span>
+						</a>
+					</div>
+				</div>
+			</div>
+		<?php else : ?>
+			<div class="top-bar-user">
+				<a href="<?php echo wp_login_url(home_url()); ?>" class="login-btn">
+					🔑 Login
+				</a>
+			</div>
+		<?php endif; ?>
+	</div>
+</div>
 
 <div class="days-aluminum-homepage">
 	<!-- Hero Section -->
@@ -1101,7 +1487,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	</div>
 
 	<!-- Services Section -->
-	<section class="content-section">
+	<section id="services" class="content-section">
 		<h2 class="section-title">What We Do</h2>
 		<div class="services-grid">
 			<div class="service-item">
@@ -1139,7 +1525,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	</div>
 
 	<!-- Why Choose Us Section -->
-	<section class="why-choose-section">
+	<section id="why-choose" class="why-choose-section">
 		<div class="content-section">
 			<h2 class="section-title">Why Choose Day's Aluminum Products</h2>
 			<div class="features-grid">
@@ -1164,7 +1550,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	</section>
 
 	<!-- Call to Action Section -->
-	<section class="cta-section">
+	<section id="contact" class="cta-section">
 		<div class="content-section">
 			<h2 class="cta-title">Ready to Get Your Screens Back in Shape?</h2>
 			<p class="cta-text">
