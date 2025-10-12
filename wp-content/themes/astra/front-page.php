@@ -123,11 +123,8 @@ get_header(); ?>
 	font-weight: 800;
 	margin-bottom: 20px;
 	line-height: 1.1;
+	color: #ffffff;
 	text-shadow: 0 10px 30px rgba(0,0,0,0.3);
-	background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
 	animation: titleGlow 3s ease-in-out infinite alternate;
 }
 
