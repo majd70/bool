@@ -205,3 +205,182 @@ require_once ASTRA_THEME_DIR . 'inc/core/markup/class-astra-markup.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-filters.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-hooks.php';
 require_once ASTRA_THEME_DIR . 'inc/core/deprecated/deprecated-functions.php';
+
+/**
+ * Custom modifications for Day's Aluminum Products
+ */
+
+// Hide header on front page
+function days_aluminum_hide_header_on_front_page() {
+    if ( is_front_page() ) {
+        remove_action( 'astra_header', 'astra_header_markup' );
+        remove_action( 'astra_masthead_content', 'astra_site_branding_markup', 8 );
+        remove_action( 'astra_masthead_content', 'astra_primary_navigation_markup', 10 );
+    }
+}
+add_action( 'wp', 'days_aluminum_hide_header_on_front_page' );
+
+// Add custom CSS for front page
+function days_aluminum_custom_styles() {
+    if ( is_front_page() ) {
+        wp_add_inline_style( 'astra-theme-css', '
+            body.home #masthead,
+            body.home .main-header-bar-wrap,
+            body.home .main-header-bar {
+                display: none !important;
+            }
+            body.home #content {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+            body.home .site-content {
+                padding-top: 0 !important;
+            }
+        ' );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'days_aluminum_custom_styles' );
+
+// Remove unwanted business listing content from footer
+function remove_unwanted_business_content() {
+    if ( is_front_page() ) {
+        // Remove any content that might be added to footer
+        remove_all_actions( 'astra_footer_content_bottom' );
+        remove_all_actions( 'wp_footer' );
+
+        // Add back essential wp_footer actions
+        add_action( 'wp_footer', 'wp_print_footer_scripts', 20 );
+        add_action( 'wp_footer', 'wp_admin_bar_render', 1000 );
+    }
+}
+add_action( 'init', 'remove_unwanted_business_content', 999 );
+
+// Hide business listing content with CSS
+function hide_business_listing_css() {
+    if ( is_front_page() ) {
+        wp_add_inline_style( 'astra-theme-css', '
+            /* Hide business listing content and maps */
+            .business-listing,
+            .google-map-container,
+            [class*="brand-name"],
+            [class*="business-name"],
+            [class*="business-hours"],
+            .footer-business-info,
+            iframe[src*="maps.google"],
+            iframe[src*="google.com/maps"],
+            embed[src*="maps.google"],
+            embed[src*="google.com/maps"],
+            .gm-style,
+            .google-maps,
+            [class*="map"],
+            [id*="map"],
+            .uagb-google-map,
+            .elementor-widget-google_maps {
+                display: none !important;
+            }
+        ' );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'hide_business_listing_css', 999 );
+
+// Add JavaScript to remove business listing content and maps
+function remove_business_listing_js() {
+    if ( is_front_page() ) {
+        ?>
+        <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to remove Google Maps and related elements
+            function removeMapsElements() {
+                // Remove Google Maps iframes
+                var mapIframes = document.querySelectorAll('iframe[src*="maps.google"], iframe[src*="google.com/maps"]');
+                mapIframes.forEach(function(iframe) {
+                    var container = iframe.closest('div');
+                    if (container) {
+                        container.remove();
+                    } else {
+                        iframe.remove();
+                    }
+                });
+
+                // Remove elements with map-related classes or IDs
+                var mapSelectors = [
+                    '.gm-style',
+                    '.google-maps',
+                    '[class*="map"]',
+                    '[id*="map"]',
+                    '.uagb-google-map',
+                    '.elementor-widget-google_maps'
+                ];
+
+                mapSelectors.forEach(function(selector) {
+                    var elements = document.querySelectorAll(selector);
+                    elements.forEach(function(element) {
+                        element.remove();
+                    });
+                });
+            }
+
+            // Function to remove elements containing specific text
+            function removeElementsWithText(text) {
+                var walker = document.createTreeWalker(
+                    document.body,
+                    NodeFilter.SHOW_TEXT,
+                    null,
+                    false
+                );
+
+                var textNodes = [];
+                var node;
+
+                while (node = walker.nextNode()) {
+                    if (node.textContent.includes(text)) {
+                        textNodes.push(node);
+                    }
+                }
+
+                textNodes.forEach(function(textNode) {
+                    var element = textNode.parentElement;
+                    while (element && element !== document.body) {
+                        if (element.tagName === 'DIV' || element.tagName === 'SECTION') {
+                            element.style.display = 'none';
+                            break;
+                        }
+                        element = element.parentElement;
+                    }
+                });
+            }
+
+            // Remove maps elements
+            removeMapsElements();
+
+            // Remove elements containing the unwanted text
+            removeElementsWithText('Brand Name');
+            removeElementsWithText('Business Name');
+            removeElementsWithText('552 W48th Street');
+            removeElementsWithText('+1 234 567 890');
+            removeElementsWithText('Monday – Closed');
+            removeElementsWithText('View larger map');
+            removeElementsWithText('Directions');
+
+            // Also check for dynamically loaded content
+            setTimeout(function() {
+                removeMapsElements();
+                removeElementsWithText('Brand Name');
+                removeElementsWithText('Business Name');
+                removeElementsWithText('552 W48th Street');
+                removeElementsWithText('+1 234 567 890');
+                removeElementsWithText('Monday – Closed');
+                removeElementsWithText('View larger map');
+                removeElementsWithText('Directions');
+            }, 2000);
+
+            // Check again after 5 seconds for stubborn content
+            setTimeout(function() {
+                removeMapsElements();
+            }, 5000);
+        });
+        </script>
+        <?php
+    }
+}
+add_action( 'wp_footer', 'remove_business_listing_js', 999 );
