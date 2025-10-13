@@ -77,9 +77,9 @@ get_header(); ?>
 	right: 0;
 	bottom: 0;
 	background: url('<?php echo home_url(); ?>/pool1.jpg') center/cover;
-	opacity: 0.15;
+	opacity: 0.2;
 	z-index: 1;
-	filter: blur(2px);
+	filter: blur(1px);
 }
 
 /* Floating geometric shapes */
@@ -1081,6 +1081,274 @@ html {
 	margin-top: 60px;
 }
 
+/* Creative Portfolio Gallery */
+.portfolio-gallery {
+	position: relative;
+	padding: 100px 0;
+	background: linear-gradient(135deg,
+		rgba(15, 23, 42, 0.95) 0%,
+		rgba(30, 41, 59, 0.95) 100%);
+	overflow: hidden;
+}
+
+.portfolio-gallery::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background:
+		radial-gradient(circle at 25% 25%, rgba(79, 70, 229, 0.1) 0%, transparent 50%),
+		radial-gradient(circle at 75% 75%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+	animation: portfolioGlow 20s ease-in-out infinite;
+}
+
+@keyframes portfolioGlow {
+	0%, 100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+	50% { opacity: 1; transform: scale(1.1) rotate(180deg); }
+}
+
+.portfolio-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+	position: relative;
+	z-index: 2;
+}
+
+.portfolio-title {
+	font-family: 'Poppins', sans-serif;
+	font-size: 3.5rem;
+	font-weight: 700;
+	text-align: center;
+	margin-bottom: 60px;
+	background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+	animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+	0%, 100% { transform: translateY(0px); }
+	50% { transform: translateY(-10px); }
+}
+
+.portfolio-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 30px;
+	perspective: 1000px;
+}
+
+.portfolio-item {
+	position: relative;
+	border-radius: 20px;
+	overflow: hidden;
+	background: linear-gradient(135deg,
+		rgba(255, 255, 255, 0.1) 0%,
+		rgba(255, 255, 255, 0.05) 100%);
+	backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+	transform-style: preserve-3d;
+	animation: slideInUp 0.8s ease-out;
+	animation-fill-mode: both;
+}
+
+.portfolio-item:nth-child(1) { animation-delay: 0.1s; }
+.portfolio-item:nth-child(2) { animation-delay: 0.2s; }
+.portfolio-item:nth-child(3) { animation-delay: 0.3s; }
+.portfolio-item:nth-child(4) { animation-delay: 0.4s; }
+
+.portfolio-item:hover {
+	transform: translateY(-15px) rotateX(5deg) scale(1.02);
+	box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+	border-color: rgba(255, 255, 255, 0.2);
+}
+
+.portfolio-image {
+	width: 100%;
+	height: 250px;
+	object-fit: cover;
+	transition: all 0.4s ease;
+	filter: brightness(0.9) contrast(1.1);
+}
+
+.portfolio-item:hover .portfolio-image {
+	transform: scale(1.1);
+	filter: brightness(1) contrast(1.2);
+}
+
+.portfolio-overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(135deg,
+		rgba(79, 70, 229, 0.8) 0%,
+		rgba(236, 72, 153, 0.8) 100%);
+	opacity: 0;
+	transition: all 0.4s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	text-align: center;
+	padding: 20px;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+	opacity: 1;
+}
+
+.portfolio-overlay h3 {
+	color: white;
+	font-family: 'Poppins', sans-serif;
+	font-size: 1.5rem;
+	font-weight: 600;
+	margin-bottom: 10px;
+	transform: translateY(20px);
+	transition: transform 0.4s ease 0.1s;
+}
+
+.portfolio-item:hover .portfolio-overlay h3 {
+	transform: translateY(0);
+}
+
+.portfolio-overlay p {
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 1rem;
+	line-height: 1.5;
+	transform: translateY(20px);
+	transition: transform 0.4s ease 0.2s;
+}
+
+.portfolio-item:hover .portfolio-overlay p {
+	transform: translateY(0);
+}
+
+/* Floating Animation for Portfolio Items */
+.portfolio-item {
+	animation: portfolioFloat 6s ease-in-out infinite;
+}
+
+.portfolio-item:nth-child(1) { animation-delay: 0s; }
+.portfolio-item:nth-child(2) { animation-delay: 1.5s; }
+.portfolio-item:nth-child(3) { animation-delay: 3s; }
+.portfolio-item:nth-child(4) { animation-delay: 4.5s; }
+
+@keyframes portfolioFloat {
+	0%, 100% { transform: translateY(0px) rotate(0deg); }
+	25% { transform: translateY(-10px) rotate(1deg); }
+	50% { transform: translateY(-5px) rotate(-1deg); }
+	75% { transform: translateY(-15px) rotate(0.5deg); }
+}
+
+/* Creative Background Elements using CP images */
+.hero-section .hero-content::after {
+	content: '';
+	position: absolute;
+	top: -20%;
+	right: -10%;
+	width: 200px;
+	height: 200px;
+	background: url('<?php echo home_url(); ?>/CP2.jpg') center/cover;
+	border-radius: 50%;
+	opacity: 0.08;
+	animation: floatRight 20s ease-in-out infinite;
+	z-index: -1;
+	filter: blur(3px);
+}
+
+.why-choose-section::after {
+	content: '';
+	position: absolute;
+	bottom: 10%;
+	left: 5%;
+	width: 120px;
+	height: 120px;
+	background: url('<?php echo home_url(); ?>/CP3.jpg') center/cover;
+	border-radius: 20px;
+	opacity: 0.08;
+	animation: floatLeft 25s ease-in-out infinite reverse;
+	z-index: 1;
+	filter: blur(1px);
+}
+
+.cta-section::after {
+	content: '';
+	position: absolute;
+	top: 15%;
+	left: 8%;
+	width: 100px;
+	height: 100px;
+	background: url('<?php echo home_url(); ?>/CP4.jpg') center/cover;
+	border-radius: 15px;
+	opacity: 0.1;
+	animation: floatUp 18s ease-in-out infinite;
+	z-index: 1;
+	filter: blur(2px);
+}
+
+@keyframes floatRight {
+	0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+	25% { transform: translateY(-30px) translateX(20px) rotate(90deg); }
+	50% { transform: translateY(-10px) translateX(-20px) rotate(180deg); }
+	75% { transform: translateY(20px) translateX(10px) rotate(270deg); }
+}
+
+@keyframes floatLeft {
+	0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+	33% { transform: translateY(-20px) translateX(-15px) scale(1.1); }
+	66% { transform: translateY(15px) translateX(25px) scale(0.9); }
+}
+
+@keyframes floatUp {
+	0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+	50% { transform: translateY(-40px) rotate(180deg) scale(1.2); }
+}
+
+/* Responsive adjustments for portfolio */
+@media (max-width: 768px) {
+	.portfolio-title {
+		font-size: 2.5rem;
+	}
+
+	.portfolio-grid {
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 20px;
+	}
+
+	.portfolio-image {
+		height: 200px;
+	}
+
+	.hero-section::after,
+	.why-choose-section::after,
+	.cta-section::after {
+		display: none;
+	}
+}
+
+@media (max-width: 480px) {
+	.portfolio-title {
+		font-size: 2rem;
+	}
+
+	.portfolio-grid {
+		grid-template-columns: 1fr;
+		gap: 15px;
+	}
+
+	.portfolio-image {
+		height: 180px;
+	}
+}
+
 /* Hide the default site content wrapper padding */
 .home .ast-container {
 	padding: 0;
@@ -1403,6 +1671,39 @@ document.addEventListener('DOMContentLoaded', function() {
 		});
 	});
 
+	// Portfolio Gallery Interactive Effects
+	const portfolioItems = document.querySelectorAll('.portfolio-item');
+	portfolioItems.forEach((item, index) => {
+		// Add random delay to floating animation
+		item.style.animationDelay = `${Math.random() * 2}s`;
+
+		// Add parallax effect on scroll
+		window.addEventListener('scroll', () => {
+			const scrolled = window.pageYOffset;
+			const rate = scrolled * -0.5;
+			item.style.transform = `translateY(${rate * (index + 1) * 0.1}px)`;
+		});
+
+		// Add click effect
+		item.addEventListener('click', function() {
+			this.style.transform = 'scale(0.95)';
+			setTimeout(() => {
+				this.style.transform = '';
+			}, 150);
+		});
+	});
+
+	// Enhanced hero section with pool1 background
+	const heroSection = document.querySelector('.hero-section');
+	if (heroSection) {
+		// Add subtle parallax effect to hero background
+		window.addEventListener('scroll', () => {
+			const scrolled = window.pageYOffset;
+			const rate = scrolled * -0.3;
+			heroSection.style.backgroundPosition = `center ${rate}px`;
+		});
+	}
+
 	// Close dropdown when clicking outside
 	document.addEventListener('click', function(event) {
 		const dropdown = document.querySelector('.user-dropdown');
@@ -1479,12 +1780,7 @@ function toggleUserDropdown() {
 		</div>
 	</section>
 
-	<!-- Pool Image -->
-	<div class="content-section">
-		<div class="pool-image-container">
-			<img src="<?php echo home_url(); ?>/pool1.jpg" alt="Pool Screen Repair" class="pool-image">
-		</div>
-	</div>
+
 
 	<!-- Services Section -->
 	<section id="services" class="content-section">
@@ -1517,12 +1813,44 @@ function toggleUserDropdown() {
 		</div>
 	</section>
 
-	<!-- Pool Image 2 -->
-	<div class="content-section">
-		<div class="pool-image-container">
-			<img src="<?php echo home_url(); ?>/pool2.jpg" alt="Aluminum Screen Work" class="pool-image">
+	<!-- Creative Portfolio Gallery -->
+	<section class="portfolio-gallery">
+		<div class="portfolio-container">
+			<h2 class="portfolio-title">Our Amazing Work</h2>
+			<div class="portfolio-grid">
+				<div class="portfolio-item">
+					<img src="<?php echo home_url(); ?>/CP1.jpg" alt="Pool Screen Project 1" class="portfolio-image">
+					<div class="portfolio-overlay">
+						<h3>Premium Pool Enclosure</h3>
+						<p>Complete rescreening with high-quality materials and professional installation.</p>
+					</div>
+				</div>
+				<div class="portfolio-item">
+					<img src="<?php echo home_url(); ?>/CP2.jpg" alt="Pool Screen Project 2" class="portfolio-image">
+					<div class="portfolio-overlay">
+						<h3>Screen Repair & Restoration</h3>
+						<p>Expert repair work bringing damaged screens back to perfect condition.</p>
+					</div>
+				</div>
+				<div class="portfolio-item">
+					<img src="<?php echo home_url(); ?>/CP3.jpg" alt="Pool Screen Project 3" class="portfolio-image">
+					<div class="portfolio-overlay">
+						<h3>Custom Screen Solutions</h3>
+						<p>Tailored screening solutions for unique pool enclosure requirements.</p>
+					</div>
+				</div>
+				<div class="portfolio-item">
+					<img src="<?php echo home_url(); ?>/CP4.jpg" alt="Pool Screen Project 4" class="portfolio-image">
+					<div class="portfolio-overlay">
+						<h3>Professional Installation</h3>
+						<p>Flawless installation with attention to detail and lasting quality.</p>
+					</div>
+				</div>
+			</div>
 		</div>
-	</div>
+	</section>
+
+
 
 	<!-- Why Choose Us Section -->
 	<section id="why-choose" class="why-choose-section">
