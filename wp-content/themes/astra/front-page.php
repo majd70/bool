@@ -880,135 +880,7 @@ html {
 	box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3);
 }
 
-/* User Info Section with Dropdown */
-.top-bar-user {
-	display: flex;
-	align-items: center;
-	gap: 15px;
-	margin-left: 20px;
-	position: relative;
-}
 
-.user-dropdown {
-	position: relative;
-	display: inline-block;
-}
-
-.user-toggle {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	color: white;
-	font-family: 'Inter', sans-serif;
-	font-weight: 500;
-	font-size: 0.95rem;
-	padding: 8px 15px;
-	background: rgba(255, 255, 255, 0.1);
-	border-radius: 20px;
-	border: 1px solid rgba(255, 255, 255, 0.2);
-	backdrop-filter: blur(10px);
-	cursor: pointer;
-	transition: all 0.3s ease;
-	text-decoration: none;
-}
-
-.user-toggle:hover {
-	background: rgba(255, 255, 255, 0.15);
-	transform: translateY(-1px);
-	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-.user-name {
-	color: #fbbf24;
-	font-weight: 600;
-}
-
-.dropdown-arrow {
-	font-size: 0.8rem;
-	transition: transform 0.3s ease;
-	color: #fbbf24;
-}
-
-.user-dropdown.active .dropdown-arrow {
-	transform: rotate(180deg);
-}
-
-.dropdown-menu {
-	position: absolute;
-	top: 100%;
-	right: 0;
-	margin-top: 8px;
-	background: linear-gradient(135deg,
-		rgba(255, 255, 255, 0.95) 0%,
-		rgba(248, 250, 252, 0.95) 100%);
-	backdrop-filter: blur(20px);
-	border-radius: 15px;
-	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-	border: 1px solid rgba(255, 255, 255, 0.2);
-	min-width: 120px;
-	opacity: 0;
-	visibility: hidden;
-	transform: translateY(-10px) scale(0.95);
-	transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-	z-index: 1001;
-}
-
-.user-dropdown.active .dropdown-menu {
-	opacity: 1;
-	visibility: visible;
-	transform: translateY(0) scale(1);
-}
-
-.dropdown-item {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-	padding: 12px 18px;
-	color: #374151;
-	text-decoration: none;
-	font-family: 'Inter', sans-serif;
-	font-weight: 500;
-	font-size: 0.9rem;
-	transition: all 0.3s ease;
-	border-radius: 10px;
-	margin: 5px;
-}
-
-.dropdown-item:hover {
-	background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(236, 72, 153, 0.1));
-	color: #4f46e5;
-	transform: translateX(5px);
-}
-
-.dropdown-item.logout {
-	color: #dc2626;
-}
-
-.dropdown-item.logout:hover {
-	background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(239, 68, 68, 0.1));
-	color: #dc2626;
-}
-
-.login-btn {
-	color: #22c55e;
-	text-decoration: none;
-	font-family: 'Inter', sans-serif;
-	font-weight: 500;
-	font-size: 0.9rem;
-	padding: 8px 16px;
-	background: rgba(34, 197, 94, 0.1);
-	border-radius: 20px;
-	border: 1px solid rgba(34, 197, 94, 0.3);
-	transition: all 0.3s ease;
-	backdrop-filter: blur(10px);
-}
-
-.login-btn:hover {
-	background: rgba(34, 197, 94, 0.2);
-	transform: translateY(-2px);
-	box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
-	color: #16a34a;
-}
 
 /* Mobile responsive top bar */
 @media (max-width: 768px) {
@@ -1031,25 +903,7 @@ html {
 		padding: 8px 15px;
 	}
 
-	.top-bar-user {
-		margin-left: 10px;
-		gap: 10px;
-	}
 
-	.user-toggle {
-		font-size: 0.85rem;
-		padding: 6px 12px;
-	}
-
-	.login-btn {
-		font-size: 0.8rem;
-		padding: 6px 12px;
-	}
-
-	.dropdown-menu {
-		min-width: 160px;
-		right: -10px;
-	}
 }
 
 @media (max-width: 480px) {
@@ -1065,15 +919,7 @@ html {
 		align-items: flex-end;
 	}
 
-	.top-bar-user {
-		margin-left: 0;
-	}
 
-	.dropdown-menu {
-		right: 0;
-		left: auto;
-		min-width: 150px;
-	}
 }
 
 /* Adjust hero section for top bar */
@@ -1367,20 +1213,21 @@ html {
 .service-item::after {
 	content: '✨';
 	position: absolute;
-	top: 25px;
-	right: 25px;
+	top: 15px;
+	right: 15px;
 	background: linear-gradient(135deg, #4f46e5, #ec4899);
 	color: white;
-	width: 40px;
-	height: 40px;
+	width: 30px;
+	height: 30px;
 	border-radius: 50%;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-weight: bold;
-	font-size: 16px;
+	font-size: 12px;
 	box-shadow: 0 5px 15px rgba(79, 70, 229, 0.3);
 	animation: sparkle 2s ease-in-out infinite;
+	z-index: 1;
 }
 
 @keyframes sparkle {
@@ -1390,11 +1237,13 @@ html {
 
 .feature-item::after {
 	content: '⭐';
-	font-size: 3rem;
+	font-size: 2rem;
 	display: block;
-	margin-bottom: 20px;
+	margin-bottom: 15px;
 	animation: starGlow 3s ease-in-out infinite;
 	filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+	position: relative;
+	z-index: 1;
 }
 
 @keyframes starGlow {
@@ -1704,22 +1553,7 @@ document.addEventListener('DOMContentLoaded', function() {
 		});
 	}
 
-	// Close dropdown when clicking outside
-	document.addEventListener('click', function(event) {
-		const dropdown = document.querySelector('.user-dropdown');
-		if (dropdown && !dropdown.contains(event.target)) {
-			dropdown.classList.remove('active');
-		}
-	});
 });
-
-// Toggle user dropdown function
-function toggleUserDropdown() {
-	const dropdown = document.querySelector('.user-dropdown');
-	if (dropdown) {
-		dropdown.classList.toggle('active');
-	}
-}
 </script>
 
 <!-- Custom Top Bar -->
@@ -1739,28 +1573,7 @@ function toggleUserDropdown() {
 	<div class="top-bar-contact">
 		<a href="tel:321-821-8685" class="top-bar-phone">📞 321-821-8685</a>
 
-		<?php if (is_user_logged_in()) : ?>
-			<div class="top-bar-user">
-				<div class="user-dropdown">
-					<div class="user-toggle" onclick="toggleUserDropdown()">
-						<span>👋 <span class="user-name"><?php echo wp_get_current_user()->display_name; ?></span></span>
-						<span class="dropdown-arrow">▼</span>
-					</div>
-					<div class="dropdown-menu">
-						<a href="<?php echo wp_logout_url(home_url()); ?>" class="dropdown-item logout">
-							<span>🚪</span>
-							<span>Logout</span>
-						</a>
-					</div>
-				</div>
-			</div>
-		<?php else : ?>
-			<div class="top-bar-user">
-				<a href="<?php echo wp_login_url(home_url()); ?>" class="login-btn">
-					🔑 Login
-				</a>
-			</div>
-		<?php endif; ?>
+
 	</div>
 </div>
 
