@@ -76,7 +76,7 @@ get_header(); ?>
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background: url('<?php echo home_url(); ?>/pool1.jpg') center/cover;
+	background: url('<?php echo home_url(); ?>/CP1.jpg') center/cover;
 	opacity: 0.2;
 	z-index: 1;
 	filter: blur(1px);
@@ -791,7 +791,6 @@ html {
 .top-bar-logo {
 	display: flex;
 	align-items: center;
-	gap: 15px;
 	color: white;
 	text-decoration: none;
 	font-family: 'Poppins', sans-serif;
@@ -803,13 +802,6 @@ html {
 .top-bar-logo:hover {
 	transform: scale(1.05);
 	color: #fbbf24;
-}
-
-.top-bar-logo img {
-	width: 40px;
-	height: 40px;
-	border-radius: 50%;
-	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .top-bar-nav {
@@ -878,6 +870,11 @@ html {
 	background: rgba(255, 255, 255, 0.2);
 	transform: scale(1.05);
 	box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3);
+}
+
+.phone-icon {
+	color: white !important;
+	filter: invert(1) brightness(2);
 }
 
 
@@ -1230,20 +1227,29 @@ html {
 	z-index: 1;
 }
 
+/* Hide service item decorative circles on mobile to prevent text conflicts */
+@media (max-width: 768px) {
+	.service-item::after {
+		display: none;
+	}
+}
+
 @keyframes sparkle {
 	0%, 100% { transform: scale(1) rotate(0deg); }
 	50% { transform: scale(1.1) rotate(180deg); }
 }
 
 .feature-item::after {
-	content: '⭐';
-	font-size: 2rem;
+	content: '⭐⭐⭐⭐⭐';
+	font-size: 1.2rem;
 	display: block;
 	margin-bottom: 15px;
 	animation: starGlow 3s ease-in-out infinite;
 	filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
 	position: relative;
 	z-index: 1;
+	color: #ffd700;
+	letter-spacing: 2px;
 }
 
 @keyframes starGlow {
@@ -1296,6 +1302,13 @@ html {
 	transform: translateX(-50%);
 }
 
+.license-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+	position: relative;
+}
+
 .license-info {
 	text-align: center;
 	position: relative;
@@ -1312,6 +1325,8 @@ html {
 	font-weight: 600;
 	letter-spacing: 1px;
 	position: relative;
+	white-space: nowrap;
+	word-break: keep-all;
 }
 
 /* Scroll-triggered animations */
@@ -1559,7 +1574,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- Custom Top Bar -->
 <div class="custom-top-bar">
 	<a href="<?php echo home_url(); ?>" class="top-bar-logo">
-		<img src="<?php echo home_url(); ?>/pool_logo.png" alt="Day's Aluminum Products">
 		<span>Day's Aluminum Products</span>
 	</a>
 
@@ -1571,7 +1585,7 @@ document.addEventListener('DOMContentLoaded', function() {
 	</nav>
 
 	<div class="top-bar-contact">
-		<a href="tel:321-821-8685" class="top-bar-phone">📞 321-821-8685</a>
+		<a href="tel:321-821-8685" class="top-bar-phone"><span class="phone-icon">📞</span> 321-821-8685</a>
 
 
 	</div>
@@ -1717,9 +1731,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 	<!-- License Information Section -->
 	<section class="license-section">
-		<div class="content-section">
+		<div class="license-container">
 			<div class="license-info">
-				<p class="license-number">License #BTR-010652-2025</p>
+				<p class="license-number">License #BTR 010652 2025</p>
 			</div>
 		</div>
 	</section>
