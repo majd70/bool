@@ -1589,9 +1589,7 @@ document.addEventListener('DOMContentLoaded', function() {
 			<p class="hero-intro">
 				Serving Melbourne, Indian Harbour Beach, Satellite Beach, Indialantic, Melbourne Beach, Palm Bay, Titusville, Vero Beach — and all across Brevard County and the Space Coast — Day's Aluminum Products specializes in pool screen repairs, rescreening, and aluminum trim work.
 			</p>
-			<p class="hero-intro">
-				We do not build new enclosures or act as a general contractor. We focus purely on repair and restoration so your existing screens and aluminum features look and function like new.
-			</p>
+
 		</div>
 	</section>
 
