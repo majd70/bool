@@ -177,15 +177,20 @@ get_header(); ?>
 .section-title {
 	font-family: 'Poppins', sans-serif;
 	font-size: 3.5rem;
-	background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
-	-webkit-background-clip: text;
-	-webkit-text-fill-color: transparent;
-	background-clip: text;
+	color: white;
 	margin-bottom: 60px;
 	text-align: center;
 	font-weight: 700;
 	position: relative;
 	animation: sectionTitleReveal 1s ease-out;
+}
+
+.why-choose-section .section-title {
+	background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-clip: text;
+	color: transparent;
 }
 
 @keyframes sectionTitleReveal {
@@ -200,7 +205,7 @@ get_header(); ?>
 	left: 50%;
 	width: 100px;
 	height: 4px;
-	background: linear-gradient(90deg, #4f46e5, #ec4899);
+	background: white;
 	border-radius: 2px;
 	transform: translateX(-50%);
 	animation: underlineExpand 1s ease-out 0.5s both;
@@ -1061,15 +1066,15 @@ html {
 	transform: translateY(0);
 }
 
-/* Floating Animation for Portfolio Items */
+/* Floating Animation for Portfolio Items - DISABLED */
 .portfolio-item {
-	animation: portfolioFloat 6s ease-in-out infinite;
+	/* animation: portfolioFloat 6s ease-in-out infinite; */
 }
 
-.portfolio-item:nth-child(1) { animation-delay: 0s; }
-.portfolio-item:nth-child(2) { animation-delay: 1.5s; }
-.portfolio-item:nth-child(3) { animation-delay: 3s; }
-.portfolio-item:nth-child(4) { animation-delay: 4.5s; }
+.portfolio-item:nth-child(1) { /* animation-delay: 0s; */ }
+.portfolio-item:nth-child(2) { /* animation-delay: 1.5s; */ }
+.portfolio-item:nth-child(3) { /* animation-delay: 3s; */ }
+.portfolio-item:nth-child(4) { /* animation-delay: 4.5s; */ }
 
 @keyframes portfolioFloat {
 	0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -1089,7 +1094,7 @@ html {
 	background: url('<?php echo home_url(); ?>/CP2.jpg') center/cover;
 	border-radius: 50%;
 	opacity: 0.08;
-	animation: floatRight 20s ease-in-out infinite;
+	/* animation: floatRight 20s ease-in-out infinite; */
 	z-index: -1;
 	filter: blur(3px);
 }
@@ -1104,7 +1109,7 @@ html {
 	background: url('<?php echo home_url(); ?>/CP3.jpg') center/cover;
 	border-radius: 20px;
 	opacity: 0.08;
-	animation: floatLeft 25s ease-in-out infinite reverse;
+	/* animation: floatLeft 25s ease-in-out infinite reverse; */
 	z-index: 1;
 	filter: blur(1px);
 }
@@ -1119,7 +1124,7 @@ html {
 	background: url('<?php echo home_url(); ?>/CP4.jpg') center/cover;
 	border-radius: 15px;
 	opacity: 0.1;
-	animation: floatUp 18s ease-in-out infinite;
+	/* animation: floatUp 18s ease-in-out infinite; */
 	z-index: 1;
 	filter: blur(2px);
 }
@@ -1526,15 +1531,15 @@ document.addEventListener('DOMContentLoaded', function() {
 	// Portfolio Gallery Interactive Effects
 	const portfolioItems = document.querySelectorAll('.portfolio-item');
 	portfolioItems.forEach((item, index) => {
-		// Add random delay to floating animation
-		item.style.animationDelay = `${Math.random() * 2}s`;
+		// Add random delay to floating animation - DISABLED
+		// item.style.animationDelay = `${Math.random() * 2}s`;
 
-		// Add parallax effect on scroll
-		window.addEventListener('scroll', () => {
-			const scrolled = window.pageYOffset;
-			const rate = scrolled * -0.5;
-			item.style.transform = `translateY(${rate * (index + 1) * 0.1}px)`;
-		});
+		// Add parallax effect on scroll - DISABLED
+		// window.addEventListener('scroll', () => {
+		// 	const scrolled = window.pageYOffset;
+		// 	const rate = scrolled * -0.5;
+		// 	item.style.transform = `translateY(${rate * (index + 1) * 0.1}px)`;
+		// });
 
 		// Add click effect
 		item.addEventListener('click', function() {
