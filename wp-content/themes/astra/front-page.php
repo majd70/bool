@@ -1574,7 +1574,6 @@ document.addEventListener('DOMContentLoaded', function() {
 		<a href="#services">Services</a>
 		<a href="#why-choose">Why Choose Us</a>
 		<a href="#contact">Contact</a>
-		<a href="http://www.daysaluminumproducts.com" target="_blank">Website</a>
 	</nav>
 
 	<div class="top-bar-contact">
@@ -1708,11 +1707,7 @@ document.addEventListener('DOMContentLoaded', function() {
 					<a href="tel:321-821-8685" class="phone-number">321-821-8685</a>
 					<p>Free estimates available</p>
 				</div>
-				<div class="contact-item">
-					<h4>Visit Our Website</h4>
-					<a href="http://www.daysaluminumproducts.com" class="website-link" target="_blank">www.daysaluminumproducts.com</a>
-					<p>Learn more about our services</p>
-				</div>
+
 			</div>
 			<p style="margin-top: 40px; font-size: 1.1rem; font-style: italic;">
 				Let us restore your screens — the right repair, the right price, the right team.
